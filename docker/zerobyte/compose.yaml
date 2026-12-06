@@ -9,25 +9,24 @@ services:
     image: ghcr.io/nicotsx/zerobyte:${ZEROBYTE_IMAGE_TAG:-latest}
     container_name: zerobyte
     environment:
-      - TZ=America/Chicago
+      - TZ=${TZ}
+      - BASE_URL=${BASE_URL}
+      - TRUSTED_ORIGINS=${TRUSTED_ORIGINS}
+      - TRUST_PROXY=${TRUST_PROXY}
+      - APP_SECRET=${APP_SECRET}
+    extra_hosts:
+      - host.docker.internal:host-gateway
     networks:
       # Default Port: 4096
-      - cloudflare-ingress
+      - caddy-ingress-admin
     restart: unless-stopped
     volumes:
-      - /etc/localtime:/etc/localtime:ro
       - zerobyte.data:/var/lib/zerobyte
-      - ~/.config/rclone:/root/.config/rclone
-      - type: bind
-        source: /mnt/backups
-        target: /remote
-        read_only: true
-        bind:
-          propagation: shared
+      - /etc/localtime:/etc/localtime:ro
+      - /srv/docker:/docker
 
 networks:
-  # Public / External Network (Cloudflare Tunnel)
-  cloudflare-ingress:
+  caddy-ingress-admin:
     external: true
 
 volumes:
