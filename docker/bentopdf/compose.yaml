@@ -10,10 +10,10 @@ services:
     container_name: bentopdf
     networks:
       # Default Port: 8080
-      - cloudflare-ingress
+      - caddy-ingress-apps
     restart: unless-stopped
 
 networks:
-  # Public / External Network (Cloudflare Tunnel)
-  cloudflare-ingress:
+  # Public / External Network
+  caddy-ingress-apps:
     external: true
