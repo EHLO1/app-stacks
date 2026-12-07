@@ -20,7 +20,6 @@ services:
       start_period: 30s
     networks:
       - outline-backend
-      - backup-net
     restart: unless-stopped
     volumes:
       - /srv/docker/outline/postgres/data:/var/lib/postgresql/data
@@ -88,7 +87,7 @@ services:
       - ENABLE_UPDATES=${ENABLE_UPDATES}
       - LOG_LEVEL=${LOG_LEVEL}
     networks:
-      - cloudflare-ingress
+      - caddy-ingress-apps
       - outline-backend
     restart: unless-stopped
     volumes:
