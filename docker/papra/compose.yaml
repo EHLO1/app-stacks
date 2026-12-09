@@ -8,9 +8,6 @@ services:
   papra:
     image: ghcr.io/papra-hq/papra:${PAPRA_IMAGE_TAG}
     container_name: papra
-    depends_on:
-      papra-restic:
-        condition: service_healthy
     environment:
       - APP_BASE_URL=${APP_BASE_URL}
       - TRUSTED_ORIGINS=${TRUSTED_ORIGINS}
@@ -39,51 +36,13 @@ services:
         ]
     networks:
       # Default Port: 1221
-      - cloudflare-ingress
+      - caddy-ingress-apps
     restart: unless-stopped
     user: 1000:1000
     volumes:
-      - papra.data:/app/app-data
-    
-  # restic - Docker Volume Backups
-  papra-restic:
-    image: restic/restic:${RESTIC_IMAGE_TAG}
-    container_name: papra-restic
-    entrypoint: ["/bin/sh"]
-    command: ["/scripts/restic-entrypoint.sh"]
-    environment:
-      - RESTIC_REPOSITORY=${RESTIC_REPOSITORY}
-      - RESTIC_PASSWORD=${RESTIC_PASSWORD}
-      - RESTIC_BACKUP_INTERVAL=${RESTIC_BACKUP_INTERVAL}
-      - RESTIC_LOCK_RETRY=${RESTIC_LOCK_RETRY}
-      - RESTIC_CACHE_DIR=${RESTIC_CACHE_DIR}
-      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
-      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
-      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION}
-      - RESTIC_RETENTION_INTERVAL=${RESTIC_RETENTION_INTERVAL}
-      - RESTIC_RETENTION_KEEP_HOURLY=${RESTIC_RETENTION_KEEP_HOURLY}
-      - RESTIC_RETENTION_KEEP_DAILY=${RESTIC_RETENTION_KEEP_DAILY}
-      - RESTIC_RETENTION_KEEP_WEEKLY=${RESTIC_RETENTION_KEEP_WEEKLY}
-      - RESTIC_RETENTION_KEEP_MONTHLY=${RESTIC_RETENTION_KEEP_MONTHLY}
-    healthcheck:
-      test: ["CMD-SHELL", "test -f /state/initialized && test -f /tmp/restic-ready"]
-      interval: 10s
-      timeout: 5s
-      retries: 12
-      start_period: 30s
-    restart: unless-stopped
-    volumes:
-      - ../restic/restic-entrypoint.sh:/scripts/restic-entrypoint.sh:ro
-      - papra-restic.state:/state
-      - papra.data:/data/papra.data
+      - /srv/docker/papra/app-data:/app/app-data
     
 networks:
-  # Public / External Network (Cloudflare Tunnel)
-  cloudflare-ingress:
+  # Public / External Network
+  caddy-ingress-apps:
     external: true
-
-volumes:
-  papra.data:
-    name: papra.data
-  papra-restic.state:
-    name: papra-restic.state
