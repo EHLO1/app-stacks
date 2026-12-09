@@ -20,16 +20,12 @@ services:
       timeout: 5s
     networks:
       # Default Port: 8090
-      - cloudflare-ingress
+      - caddy-ingress-admin
     restart: unless-stopped
     volumes:
-      - beszel.data:/beszel_data
+      - /srv/docker/beszel/data:/beszel_data
 
 networks:
-  # Public / External Network (Cloudflare Tunnel)
-  cloudflare-ingress:
+  # Public / External Network
+  caddy-ingress-admin:
     external: true
-
-volumes:
-  beszel.data:
-    name: beszel.data
