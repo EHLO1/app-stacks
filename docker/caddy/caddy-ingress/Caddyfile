@@ -1,7 +1,4 @@
 {    
-    storage_check off
-    storage_clean_interval off
-
     storage s3 {
         region {$S3_REGION}
         endpoint {$S3_ENDPOINT}
@@ -11,4 +8,6 @@
         prefix {$S3_PREFIX}
         encryption_key {$S3_ENCRYPTION_KEY}
     }
+    
+    storage_clean_interval off
 }
