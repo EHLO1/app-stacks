@@ -1,4 +1,5 @@
 {
+    debug
     auto_https disable_certs
     tls_automate_names *.jjcasa.net, *.s3.jjcasa.net, *.coder.jjcasa.net, *.internal.jjcasa.net
 
