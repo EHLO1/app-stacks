@@ -18,7 +18,7 @@
 server:
   port: 3000
   basePath: ""
-  hostname: cswui.admin.jjcasa.net # Name announced to remote services, such as the SMTP EHLO name; defaults to localhost.
+  hostname: cswui.internal.jjcasa.net # Name announced to remote services, such as the SMTP EHLO name; defaults to localhost.
 
 # statistics:
 #   enabled: true # Durable historical attack and decision summaries; on for new installations, opt-in for existing ones.

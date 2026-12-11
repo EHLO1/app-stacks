@@ -20,12 +20,15 @@ services:
       timeout: 5s
     networks:
       # Default Port: 8090
-      - caddy-ingress-admin
+      - caddy-ingress
     restart: unless-stopped
     volumes:
       - /srv/docker/beszel/data:/beszel_data
+    labels:
+      caddy: ${SVC_BASE_URL}
+      caddy.reverse_proxy: "{{upstreams 8090}}"
 
 networks:
   # Public / External Network
-  caddy-ingress-admin:
+  caddy-ingress:
     external: true

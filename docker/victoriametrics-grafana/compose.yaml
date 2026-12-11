@@ -18,7 +18,7 @@ services:
       - victoriametrics-backend
     restart: unless-stopped
     volumes:
-      - victoriametrics.data:/storage
+      - /srv/docker/victoriametrics-grafana/victoriametrics/data:/storage
 
   # VictoriaLogs - The family member with too many details
   victorialogs:
@@ -32,7 +32,7 @@ services:
       - victoriametrics-backend
     restart: unless-stopped
     volumes:
-      - victorialogs.data:/storage
+      - /srv/docker/victoriametrics-grafana/victorialogs/data:/storage
 
   # VictoriaMetrics Authentication - Adds basic auth
   vmauth:
@@ -68,7 +68,7 @@ services:
       - victoriametrics-backend
     restart: unless-stopped
     volumes:
-      - netbird-access-logs.state:/state
+      - /srv/docker/victoriametrics-grafana/netbird-access-logs/state:/state
 
   grafana:
     image: grafana/grafana:${GRAFANA_IMAGE_TAG}
@@ -80,25 +80,18 @@ services:
       - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD}
     networks:
       # Default Port: 3000
-      - caddy-ingress-admin
+      - caddy-ingress
       - victoriametrics-backend
     restart: unless-stopped
     volumes:
-      - grafana.data:/var/lib/grafana    
+      - /srv/docker/victoriametrics-grafana/grafana/data:/var/lib/grafana
+    labels:
+      caddy: ${SVC_BASE_URL}
+      caddy.reverse_proxy: "{{upstreams 3000}}" 
 
 networks:
-  caddy-ingress-admin:
+  caddy-ingress:
     external: true
   victoriametrics-backend:
     name: victoriametrics-backend
     driver: bridge
-
-volumes:
-  victoriametrics.data:
-    name: victoriametrics.data
-  victorialogs.data:
-    name: victorialogs.data
-  netbird-access-logs.state:
-    name: netbird-access-logs.state
-  grafana.data:
-    name: grafana.data

@@ -1,0 +1,38 @@
+#-[ PROJECT NAME
+name: caddy-ingress
+# https://caddyserver.com/
+# https://github.com/caddyserver/caddy
+
+services:
+  # Caddy - Reverse Proxy, Equipped With Docker Proxy and S3 Certificate Storage
+  caddy-ingress:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    container_name: caddy-ingress
+    command: ["caddy", "docker-proxy"]
+    environment:
+      - BASE_URL=${BASE_URL}
+      - SSL_EMAIL=${SSL_EMAIL}
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+      - S3_REGION=${S3_REGION}
+      - S3_ENDPOINT=${S3_ENDPOINT}
+      - S3_BUCKET=${S3_BUCKET}
+      - S3_RW_ACCESS_KEY=${S3_RO_ACCESS_KEY}
+      - S3_RW_SECRET_KEY=${S3_RO_SECRET_KEY}
+      - S3_PREFIX=${S3_PREFIX}
+      - S3_ENCRYPTION_KEY=${S3_ENCRYPTION_KEY}
+    networks:
+      - caddy-ingress
+    ports:
+      - 80:80
+      - 443:443/tcp
+      - 443:443/udp
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+
+networks:
+  caddy-ingress:
+    external: true

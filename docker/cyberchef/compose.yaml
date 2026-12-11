@@ -10,9 +10,12 @@ services:
     container_name: cyberchef
     networks:
       # Default Port: 8080
-      - caddy-ingress-internal
+      - caddy-ingress
     restart: unless-stopped
+    labels:
+      caddy: ${SVC_BASE_URL}
+      caddy.reverse_proxy: "{{upstreams 8080}}"
 
 networks:
-  caddy-ingress-internal:
+  caddy-ingress:
     external: true

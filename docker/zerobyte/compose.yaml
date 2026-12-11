@@ -19,15 +19,18 @@ services:
       - host.docker.internal:host-gateway
     networks:
       # Default Port: 4096
-      - caddy-ingress-admin
+      - caddy-ingress
     restart: unless-stopped
     volumes:
       - zerobyte.data:/var/lib/zerobyte
       - /etc/localtime:/etc/localtime:ro
       - /srv/docker:/docker
+    labels:
+      caddy: ${SVC_BASE_URL}
+      caddy.reverse_proxy: "{{upstreams 4096}}"
 
 networks:
-  caddy-ingress-admin:
+  caddy-ingress:
     external: true
 
 volumes:

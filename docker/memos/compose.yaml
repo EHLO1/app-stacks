@@ -21,7 +21,7 @@ services:
       - memos-backend
     restart: unless-stopped
     volumes:
-      - memos-postgres.data:/var/lib/postgresql/data
+      - /srv/docker/memos/postgres/data:/var/lib/postgresql/data
   
   # Memos - Timeline / Notes / Daily Logs / Snippets / Links
   memos:
@@ -38,23 +38,20 @@ services:
       - MEMOS_LOG_LEVEL=${MEMOS_LOG_LEVEL}
     networks:
       # Default Port: 5230
-      - cloudflare-ingress
+      - caddy-ingress
       - memos-backend
     restart: unless-stopped
     volumes:
-      - memos.data:/var/opt/memos
+      - /srv/docker/memos/app/data:/var/opt/memos
+    labels:
+      caddy: ${SVC_BASE_URL}
+      caddy.reverse_proxy: "{{upstreams 5230}}"
 
 networks:
-  # Public / External Network (Cloudflare Tunnel)
-  cloudflare-ingress:
+  # Public / External Network
+  caddy-ingress:
     external: true
   # Storage / Backend Network (Not Accessible Externally)
   memos-backend:
     driver: bridge
     name: memos-backend
-
-volumes:
-  memos-postgres.data:
-    name: memos-postgres.data
-  memos.data:
-    name: memos.data

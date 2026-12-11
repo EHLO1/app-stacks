@@ -36,13 +36,16 @@ services:
         ]
     networks:
       # Default Port: 1221
-      - caddy-ingress-apps
+      - caddy-ingress
     restart: unless-stopped
     user: 1000:1000
     volumes:
       - /srv/docker/papra/app-data:/app/app-data
+    labels:
+      caddy: ${SVC_BASE_URL}
+      caddy.reverse_proxy: "{{upstreams 1221}}"
     
 networks:
   # Public / External Network
-  caddy-ingress-apps:
+  caddy-ingress:
     external: true

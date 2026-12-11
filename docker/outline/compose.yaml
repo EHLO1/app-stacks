@@ -87,15 +87,18 @@ services:
       - ENABLE_UPDATES=${ENABLE_UPDATES}
       - LOG_LEVEL=${LOG_LEVEL}
     networks:
-      - caddy-ingress-apps
+      - caddy-ingress
       - outline-backend
     restart: unless-stopped
     volumes:
       - /srv/docker/outline/app/data:/var/lib/outline/data
+    labels:
+      caddy: outline.jjcasa.net
+      caddy.reverse_proxy: "{{upstreams 3000}}"
 
 networks:
   # Public / External Network
-  caddy-ingress-apps:
+  caddy-ingress:
     external: true
   # Storage / Backend Network (Not Accessible Externally)
   outline-backend:

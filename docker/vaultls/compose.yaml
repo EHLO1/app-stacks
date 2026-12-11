@@ -17,16 +17,15 @@ services:
       - VAULTLS_LOG_LEVEL=${VAULTLS_LOG_LEVEL}
     networks:
       # Default Port: 80
-      - mbox-cloudflare
+      - caddy-ingress
     restart: unless-stopped
     volumes:
-      - vaultls.data:/app/data
+      - /srv/docker/vaultls/data:/app/data
+    labels:
+      caddy: ${SVC_BASE_URL}
+      caddy.reverse_proxy: "{{upstreams 80}}"
 
 networks:
-  # Public / External Network (Cloudflare Tunnel)
-  mbox-cloudflare:
+  # Public / External Network
+  caddy-ingress:
     external: true
-
-volumes:
-  vaultls.data:
-    name: vaultls.data

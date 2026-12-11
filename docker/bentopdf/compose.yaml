@@ -10,10 +10,13 @@ services:
     container_name: bentopdf
     networks:
       # Default Port: 8080
-      - caddy-ingress-apps
+      - caddy-ingress
     restart: unless-stopped
+    labels:
+      caddy: ${SVC_BASE_URL}
+      caddy.reverse_proxy: "{{upstreams 8080}}"
 
 networks:
   # Public / External Network
-  caddy-ingress-apps:
+  caddy-ingress:
     external: true
