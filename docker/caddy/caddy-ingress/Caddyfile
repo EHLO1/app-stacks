@@ -1,4 +1,6 @@
-{    
+{
+    email {$SSL_EMAIL}
+
     storage s3 {
         region {$S3_REGION}
         endpoint {$S3_ENDPOINT}
@@ -8,4 +10,12 @@
         prefix {$S3_PREFIX}
         encryption_key {$S3_ENCRYPTION_KEY}
     }
+}
+
+*.jjcasa.net, *.s3.jjcasa.net, *.coder.jjcasa.net, *.internal.jjcasa.net {
+    tls {
+        dns cloudflare {$CLOUDFLARE_API_TOKEN}
+        resolvers 1.1.1.1 1.0.0.1
+    }
+    abort
 }
