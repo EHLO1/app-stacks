@@ -1,15 +1,11 @@
 {    
-    auto_https disable_certs
-
     storage s3 {
         region {$S3_REGION}
         endpoint {$S3_ENDPOINT}
         bucket {$S3_BUCKET}
-        access_key {$S3_RO_ACCESS_KEY}
-        secret_key {$S3_RO_SECRET_KEY}
+        access_key {$S3_RW_ACCESS_KEY}
+        secret_key {$S3_RW_SECRET_KEY}
         prefix {$S3_PREFIX}
         encryption_key {$S3_ENCRYPTION_KEY}
     }
-    
-    storage_clean_interval off
 }
