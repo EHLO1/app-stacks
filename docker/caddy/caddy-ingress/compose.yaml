@@ -12,7 +12,7 @@ services:
     container_name: caddy-ingress
     command: ["caddy", "docker-proxy"]
     environment:
-      - BASE_URL=${BASE_URL}
+      - CADDY_DOCKER_CADDYFILE_PATH=${CADDY_DOCKER_CADDYFILE_PATH}
       - SSL_EMAIL=${SSL_EMAIL}
       - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
       - S3_REGION=${S3_REGION}
