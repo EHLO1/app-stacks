@@ -1,6 +1,4 @@
-{
-    auto_https disable_certs
-    
+{    
     storage_check off
     storage_clean_interval off
 
