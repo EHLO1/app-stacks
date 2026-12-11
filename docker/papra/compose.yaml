@@ -42,7 +42,7 @@ services:
     volumes:
       - /srv/docker/papra/app-data:/app/app-data
     labels:
-      caddy: ${SVC_BASE_URL}
+      caddy: ${PAPRA_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 1221}}"
     
 networks:

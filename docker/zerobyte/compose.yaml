@@ -26,7 +26,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - /srv/docker:/docker
     labels:
-      caddy: ${SVC_BASE_URL}
+      caddy: ${ZEROBYTE_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 4096}}"
 
 networks:

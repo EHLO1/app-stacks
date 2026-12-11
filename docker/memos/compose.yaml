@@ -44,7 +44,7 @@ services:
     volumes:
       - /srv/docker/memos/app/data:/var/opt/memos
     labels:
-      caddy: ${SVC_BASE_URL}
+      caddy: ${MEMOS_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 5230}}"
 
 networks:

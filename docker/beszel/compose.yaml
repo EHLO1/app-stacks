@@ -25,7 +25,7 @@ services:
     volumes:
       - /srv/docker/beszel/data:/beszel_data
     labels:
-      caddy: ${SVC_BASE_URL}
+      caddy: ${BESZEL_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 8090}}"
 
 networks:

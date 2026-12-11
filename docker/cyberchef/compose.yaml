@@ -13,7 +13,7 @@ services:
       - caddy-ingress
     restart: unless-stopped
     labels:
-      caddy: ${SVC_BASE_URL}
+      caddy: ${CYBERCHEF_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 8080}}"
 
 networks:

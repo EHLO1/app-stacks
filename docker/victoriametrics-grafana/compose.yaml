@@ -48,11 +48,14 @@ services:
       - VMAUTH_PASSWORD=${VMAUTH_PASSWORD}
     networks:
       # Default Port: 8427
-      - caddy-ingress-admin
+      - caddy-ingress
       - victoriametrics-backend
     restart: unless-stopped
     volumes:
       - ./auth.yml:/etc/vmauth/auth.yml
+    labels:
+      caddy: ${VMAUTH_SUBDOMAIN}.${DOMAIN_SUFFIX}
+      caddy.reverse_proxy: "{{upstreams 8427}}" 
 
   netbird-access-logs:
     build:
@@ -86,7 +89,7 @@ services:
     volumes:
       - /srv/docker/victoriametrics-grafana/grafana/data:/var/lib/grafana
     labels:
-      caddy: ${SVC_BASE_URL}
+      caddy: ${GRAFANA_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 3000}}" 
 
 networks:

@@ -93,7 +93,7 @@ services:
     volumes:
       - /srv/docker/outline/app/data:/var/lib/outline/data
     labels:
-      caddy: outline.jjcasa.net
+      caddy: ${OUTLINE_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 3000}}"
 
 networks:

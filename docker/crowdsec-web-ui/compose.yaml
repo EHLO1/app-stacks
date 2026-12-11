@@ -21,7 +21,7 @@ services:
       - ./config.yaml:/app/data/config.yaml
       - /srv/docker/crowdsec-web-ui/app/data:/app/data
     labels:
-      caddy: ${SVC_BASE_URL}
+      caddy: ${CSWUI_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 3000}}"    
     
 networks:
