@@ -1,7 +1,8 @@
 {
-    debug
     auto_https disable_certs
-    tls_automate_names *.jjcasa.net, *.s3.jjcasa.net, *.coder.jjcasa.net, *.internal.jjcasa.net
+    
+    storage_check off
+    storage_clean_interval off
 
     storage s3 {
         region {$S3_REGION}
