@@ -1,4 +1,6 @@
 {    
+    auto_https disable_certs
+
     storage s3 {
         region {$S3_REGION}
         endpoint {$S3_ENDPOINT}
