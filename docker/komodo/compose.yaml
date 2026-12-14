@@ -67,7 +67,9 @@ services:
       - KOMODO_OIDC_CLIENT_SECRET=${KOMODO_OIDC_CLIENT_SECRET}
       - KOMODO_OIDC_USE_FULL_EMAIL=${KOMODO_OIDC_USE_FULL_EMAIL}
     labels:
-      - komodo.skip # Prevent Komodo from stopping with StopAllContainers
+      komodo.skip: # Prevent Komodo from stopping with StopAllContainers
+      caddy: ${KOMODO_SUBDOMAIN}.${DOMAIN_SUFFIX}
+      caddy.reverse_proxy: "{{upstreams 9120}}"
     networks:
       # Default Port: 9120
       - caddy-ingress
@@ -76,9 +78,6 @@ services:
     volumes:
       - /srv/docker/komodo/app/backups:/backups
       - /srv/docker/komodo/app/keys:/config/keys
-    labels:
-      caddy: ${KOMODO_SUBDOMAIN}.${DOMAIN_SUFFIX}
-      caddy.reverse_proxy: "{{upstreams 9120}}"
 
 networks:
   # Public / External Network
