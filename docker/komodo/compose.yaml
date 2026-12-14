@@ -16,10 +16,9 @@ services:
       komodo.skip: # Prevent Komodo from stopping with StopAllContainers
     networks:
       - komodo-backend
-      - backup-net
     restart: unless-stopped
     volumes:
-      - komodo-postgres.data:/var/lib/postgresql/data
+      - /srv/docker/komodo/postgres/data:/var/lib/postgresql/data
 
   # FerretDB - MongoDB Adapter for Postgres With DocumentDB
   komodo-ferretdb:
@@ -35,7 +34,7 @@ services:
       - komodo-backend
     restart: unless-stopped
     volumes:
-      - komodo-ferretdb.state:/state
+      - /srv/docker/komodo/ferretdb/state:/state
 
   # Komodo - Docker Application Stack Build and Deploy Utility
   komodo:
@@ -69,63 +68,23 @@ services:
       - KOMODO_OIDC_USE_FULL_EMAIL=${KOMODO_OIDC_USE_FULL_EMAIL}
     labels:
       - komodo.skip # Prevent Komodo from stopping with StopAllContainers
-      - backup.enabled=true
-      - backup.stop-service=false
-      - backup.volumes=komodo.backups,komodo.keys
     networks:
       # Default Port: 9120
-      - komodo-cloudflare
+      - caddy-ingress
       - komodo-backend
-    ports:
-      # Exposed port allows outbound Periphery connection to Komodo Core/Manager
-      - 9120:9120
     restart: unless-stopped
     volumes:
-      - komodo.backups:/backups
-      - komodo.keys:/config/keys
-
-  # Cloudflare Tunnel
-  komodo-cloudflare:
-    image: cloudflare/cloudflared:${CLOUDFLARE_IMAGE_TAG}
-    container_name: komodo-cloudflare
-    command: tunnel run
-    environment:
-      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
-    healthcheck:
-      test: ["CMD", "cloudflared", "--version"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 10s
-    logging:
-      driver: json-file
-      options:
-        max-size: 100m
-        max-file: 10
-    networks:
-      # Default Port: 9120
-      - komodo-cloudflare
-    restart: unless-stopped
+      - /srv/docker/komodo/app/backups:/backups
+      - /srv/docker/komodo/app/keys:/config/keys
+    labels:
+      caddy: ${KOMODO_SUBDOMAIN}.${DOMAIN_SUFFIX}
+      caddy.reverse_proxy: "{{upstreams 9120}}"
 
 networks:
-  # Public / External Network (Cloudflare Tunnel)
-  komodo-cloudflare:
-    driver: bridge
-    name: komodo-cloudflare
+  # Public / External Network
+  caddy-ingress:
+    external: true
   # Storage / Backend Network (Not Accessible Externally)
   komodo-backend:
     driver: bridge
     name: komodo-backend
-  # Internal Network for Backups (Not Accessible Externally)
-  backup-net:
-    external: true
-
-volumes:
-  komodo-postgres.data:
-    name: komodo-postgres.data
-  komodo-ferretdb.state:
-    name: komodo-ferretdb.state
-  komodo.backups:
-    name: komodo.backups
-  komodo.keys:
-    name: komodo.keys
