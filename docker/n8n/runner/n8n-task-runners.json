@@ -50,7 +50,8 @@
             "env-overrides": {
                 "PYTHONPATH": "/opt/runners/task-runner-python",
                 "N8N_RUNNERS_STDLIB_ALLOW": "json,csv,base64,html,xml,math,decimal,fractions,random,statistics,datetime,time,calendar,zoneinfo,string,re,difflib,textwrap,itertools,functools,operator,hashlib,uuid,logging,traceback",
-                "N8N_RUNNERS_EXTERNAL_ALLOW": "requests,pandas,numpy"
+                "N8N_RUNNERS_EXTERNAL_ALLOW": "requests,pandas,numpy",
+                "N8N_RUNNERS_ALLOW_TRANSITIVE_IMPORTS": "true"
             }
         }
     ]
