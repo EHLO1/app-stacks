@@ -14,7 +14,7 @@ RUN /usr/local/bin/uv pip install --python /opt/runners/task-runner-python/.venv
     pandas \
     numpy
 
-COPY ./runner/n8n-task-runners.json /etc/n8n-task-runners.json
+COPY ./n8n-task-runners.json /etc/n8n-task-runners.json
 RUN chmod 644 /etc/n8n-task-runners.json
 
 USER runner
