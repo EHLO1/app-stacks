@@ -7,7 +7,7 @@ name: code-server
 services:
   # code-server - VS Code in the browser. Now with 100% more PWA!
   code-server:
-    image: lscr.io/linuxserver/code-server:${CODE_SERVER_IMAGE_TAG:-latest}
+    image: lscr.io/linuxserver/code-server:${CODE_SERVER_IMAGE_TAG}
     container_name: code-server
     environment:
       - PUID=${PUID}
@@ -18,17 +18,16 @@ services:
       - PWA_APPNAME=${PWA_APPNAME}
     networks:
       # Default Port: 8443
-      - mbox-cloudflare
+      - caddy-ingress
     restart: unless-stopped
     volumes:
-      - code-server.config:/config
+      - /srv/docker/code-server/app/config:/config
       - $HOME/code:/workspace
+    labels:
+      caddy: ${CODE_SERVER_SUBDOMAIN}.${DOMAIN_SUFFIX}
+      caddy.reverse_proxy: "{{upstreams 8443}}"
     
 networks:
-  # Public / External Network (Cloudflare Tunnel)
-  mbox-cloudflare:
+  # Public / External Network
+  caddy-ingress:
     external: true
-
-volumes:
-  code-server.config:
-    name: code-server.config
