@@ -57,13 +57,13 @@ while IFS= read -r vol; do
   prefix="${vol%%.*}"
   suffix="${vol#*.}"
 
-  # Reject empty or directory traversal segments
+  # Reject empty or directory-traversal segments
   if [[ -z "$prefix" || -z "$suffix" || "$vol" == *"/"* || "$vol" == *".."* ]]; then
     echo "[error] invalid external volume name '$vol'" >&2
     exit 1
   fi
 
-  # Require volume prefix to match a service in compose.yaml or the compose project name
+  # Prefix should match a service in compose.yaml or the project name
   if [[ "$prefix" != "$PROJECT" ]] && ! jq -e --arg svc "$prefix" '.services | has($svc)' <<<"$COMPOSE_JSON" >/dev/null; then
     echo "[error] volume '$vol' prefix '$prefix' does not match project '$PROJECT' or any service in compose.yaml" >&2
     exit 1
@@ -73,20 +73,44 @@ while IFS= read -r vol; do
   if [[ "$prefix" == "$PROJECT" ]]; then
     target="${BASE_DIR}/${PROJECT}/${suffix}"
   else
-    # Strip project prefix from service name if necessary
     svc_dir="${prefix#"${PROJECT}-"}"
     svc_dir="${svc_dir#"${PROJECT}_"}"
     target="${BASE_DIR}/${PROJECT}/${svc_dir}/${suffix}"
   fi
 
-  # Create host directory
+  # Create host directory (idempotent)
   if [[ ! -d "$target" ]]; then
     echo "[prep] creating host dir: $target"
     mkdir -p "$target"
   fi
 
-  # Create named bind volume (idempotent)
-  if ! docker volume inspect "$vol" >/dev/null 2>&1; then
+  # Create or verify named bind volume
+  if docker volume inspect "$vol" >/dev/null 2>&1; then
+    actual_device=$(docker volume inspect --format '{{if .Options}}{{index .Options "device"}}{{end}}' "$vol")
+
+    if [[ -z "$actual_device" ]]; then
+      mountpoint=$(docker volume inspect --format '{{.Mountpoint}}' "$vol")
+      cat >&2 <<EOF
+[error] volume '$vol' already exists as a standard Docker named volume.
+  Current:  $mountpoint
+  Expected: $target
+  Options to Fix:
+    1. Migrate existing data: stop the stack, copy '$mountpoint/.' to '$target', run 'docker volume rm $vol', then redeploy.
+    2. Remove old volume if it's not needed: stop the stack, run 'docker volume rm $vol', then redeploy.
+EOF
+      exit 1
+    elif [[ "$actual_device" != "$target" ]]; then
+      cat >&2 <<EOF
+[error] volume '$vol' device path drift detected.
+  Current:  $actual_device
+  Expected: $target
+  Options to Fix:
+    1. Pick a new path: stop the stack, move data from '$actual_device' to '$target', run 'docker volume rm $vol', then redeploy.
+    2. Keep the current path: update BASE_DIR or the volume name in compose.yaml to match '$actual_device'.
+EOF
+      exit 1
+    fi
+  else
     echo "[prep] creating volume: $vol -> $target"
     docker volume create \
       --driver local \
