@@ -40,7 +40,7 @@ services:
     restart: unless-stopped
     user: 1000:1000
     volumes:
-      - /srv/docker/papra/app-data:/app/app-data
+      - papra.data:/app/app-data
     labels:
       caddy: ${PAPRA_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 1221}}"
@@ -48,4 +48,8 @@ services:
 networks:
   # Public / External Network
   caddy-ingress:
+    external: true
+
+volumes:
+  papra.data:
     external: true
