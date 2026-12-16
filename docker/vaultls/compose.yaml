@@ -20,12 +20,16 @@ services:
       - caddy-ingress
     restart: unless-stopped
     volumes:
-      - /srv/docker/vaultls/data:/app/data
+      - vaultls.data:/app/data
     labels:
-      caddy: ${SVC_BASE_URL}
+      caddy: ${VAULTLS_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 80}}"
 
 networks:
   # Public / External Network
   caddy-ingress:
+    external: true
+
+volumes:
+  vaultls.data:
     external: true

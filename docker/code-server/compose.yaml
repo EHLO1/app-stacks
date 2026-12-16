@@ -21,7 +21,7 @@ services:
       - caddy-ingress
     restart: unless-stopped
     volumes:
-      - /srv/docker/code-server/app/config:/config
+      - code-server.config:/config
       - $HOME/code:/workspace
     labels:
       caddy: ${CODE_SERVER_SUBDOMAIN}.${DOMAIN_SUFFIX}
@@ -30,4 +30,8 @@ services:
 networks:
   # Public / External Network
   caddy-ingress:
+    external: true
+
+volumes:
+  code-server.config:
     external: true

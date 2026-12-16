@@ -19,11 +19,15 @@ services:
     restart: unless-stopped
     volumes:
       - ./config.yaml:/app/data/config.yaml
-      - /srv/docker/crowdsec-web-ui/app/data:/app/data
+      - crowdsec-web-ui.data:/app/data
     labels:
       caddy: ${CSWUI_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 3000}}"    
     
 networks:
   caddy-ingress:
+    external: true
+
+volumes:
+  crowdsec-web-ui.data:
     external: true

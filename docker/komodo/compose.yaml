@@ -18,7 +18,7 @@ services:
       - komodo-backend
     restart: unless-stopped
     volumes:
-      - /srv/docker/komodo/postgres/data:/var/lib/postgresql/data
+      - komodo-postgres.data:/var/lib/postgresql/data
 
   # FerretDB - MongoDB Adapter for Postgres With DocumentDB
   komodo-ferretdb:
@@ -34,7 +34,7 @@ services:
       - komodo-backend
     restart: unless-stopped
     volumes:
-      - /srv/docker/komodo/ferretdb/state:/state
+      - komodo-ferretdb.state:/state
 
   # Komodo - Docker Application Stack Build and Deploy Utility
   komodo:
@@ -76,8 +76,8 @@ services:
       - komodo-backend
     restart: unless-stopped
     volumes:
-      - /srv/docker/komodo/app/backups:/backups
-      - /srv/docker/komodo/app/keys:/config/keys
+      - komodo.backups:/backups
+      - komodo.keys:/config/keys
 
 networks:
   # Public / External Network
@@ -87,3 +87,13 @@ networks:
   komodo-backend:
     driver: bridge
     name: komodo-backend
+
+volumes:
+  komodo-postgres.data:
+    external: true
+  komodo-ferretdb.state:
+    external: true
+  komodo.backups:
+    external: true
+  komodo.keys:
+    external: true

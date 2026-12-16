@@ -94,7 +94,7 @@ services:
       start_period: 60s
     restart: unless-stopped
     volumes:
-      - /srv/docker/n8n/app/data:/n8n
+      - n8n.data:/n8n
     labels:
       caddy: ${N8N_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 5678}}"
@@ -116,7 +116,7 @@ services:
     stop_grace_period: 5m
     restart: unless-stopped
     volumes:
-      - /srv/docker/n8n/app/data:/n8n
+      - n8n.data:/n8n
 
   # n8n (task runner)
   n8n-runner:
@@ -144,7 +144,7 @@ services:
       - n8n-backend
     restart: unless-stopped
     volumes:
-      - /srv/docker/n8n/postgres/data:/var/lib/postgresql/data
+      - n8n-postgres.data:/var/lib/postgresql/data
 
   # Valkey - Key/Value Store Forked from Redis
   n8n-valkey:
@@ -158,7 +158,7 @@ services:
       - n8n-backend
     restart: unless-stopped
     volumes:
-      - /srv/docker/n8n/valkey/data:/data
+      - n8n-valkey.data:/data
 
 networks:
   # Public / External Network
@@ -168,3 +168,11 @@ networks:
   n8n-backend:
     driver: bridge
     name: n8n-backend
+
+volumes:
+  n8n-postgres.data:
+    external: true
+  n8n-valkey.data:
+    external: true
+  n8n.data:
+    external: true

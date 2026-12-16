@@ -22,7 +22,7 @@ services:
       - outline-backend
     restart: unless-stopped
     volumes:
-      - /srv/docker/outline/postgres/data:/var/lib/postgresql/data
+      - outline-postgres.data:/var/lib/postgresql/data
 
   # Valkey - Key/Value Store
   outline-valkey:
@@ -36,7 +36,7 @@ services:
       - outline-backend
     restart: unless-stopped
     volumes:
-      - /srv/docker/outline/valkey/data:/data
+      - outline-valkey.data:/data
 
   # Outline - Team Knowledge Base & Documentation Platform
   outline:
@@ -91,7 +91,7 @@ services:
       - outline-backend
     restart: unless-stopped
     volumes:
-      - /srv/docker/outline/app/data:/var/lib/outline/data
+      - outline.data:/var/lib/outline/data
     labels:
       caddy: ${OUTLINE_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 3000}}"
@@ -104,3 +104,11 @@ networks:
   outline-backend:
     driver: bridge
     name: outline-backend
+
+volumes:
+  outline-postgres.data:
+    external: true
+  outline-valkey.data:
+    external: true
+  outline.data:
+    external: true

@@ -21,7 +21,7 @@ services:
       - memos-backend
     restart: unless-stopped
     volumes:
-      - /srv/docker/memos/postgres/data:/var/lib/postgresql/data
+      - memos-postgres.data:/var/lib/postgresql/data
   
   # Memos - Timeline / Notes / Daily Logs / Snippets / Links
   memos:
@@ -42,7 +42,7 @@ services:
       - memos-backend
     restart: unless-stopped
     volumes:
-      - /srv/docker/memos/app/data:/var/opt/memos
+      - memos.data:/var/opt/memos
     labels:
       caddy: ${MEMOS_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 5230}}"
@@ -55,3 +55,9 @@ networks:
   memos-backend:
     driver: bridge
     name: memos-backend
+
+volumes:
+  memos-postgres.data:
+    external: true
+  memos.data:
+    external: true

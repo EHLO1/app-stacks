@@ -23,7 +23,7 @@ services:
       - caddy-ingress
     restart: unless-stopped
     volumes:
-      - /srv/docker/beszel/data:/beszel_data
+      - beszel.data:/beszel_data
     labels:
       caddy: ${BESZEL_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 8090}}"
@@ -31,4 +31,8 @@ services:
 networks:
   # Public / External Network
   caddy-ingress:
+    external: true
+
+volumes:
+  beszel.data:
     external: true

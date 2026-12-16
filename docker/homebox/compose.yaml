@@ -86,6 +86,6 @@ networks:
 
 volumes:
   homebox-postgres.data:
-    name: homebox-postgres.data
+    external: true
   homebox.data:
-    name: homebox.data
+    external: true
