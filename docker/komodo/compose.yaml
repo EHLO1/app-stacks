@@ -83,6 +83,9 @@ networks:
   # Public / External Network
   caddy-ingress:
     external: true
+  # Enable Periphery Remote Connect
+  cloudflare:
+    external: true
   # Storage / Backend Network (Not Accessible Externally)
   komodo-backend:
     driver: bridge
