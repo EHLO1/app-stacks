@@ -73,6 +73,7 @@ services:
     networks:
       # Default Port: 9120
       - caddy-ingress
+      - cloudflare
       - komodo-backend
     restart: unless-stopped
     volumes:
