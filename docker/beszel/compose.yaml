@@ -21,6 +21,7 @@ services:
     networks:
       # Default Port: 8090
       - caddy-ingress
+      - cloudflare
     restart: unless-stopped
     volumes:
       - beszel.data:/beszel_data
@@ -31,6 +32,8 @@ services:
 networks:
   # Public / External Network
   caddy-ingress:
+    external: true
+  cloudflare:
     external: true
 
 volumes:
