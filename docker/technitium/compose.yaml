@@ -21,8 +21,8 @@ services:
       # Default Port: 5380
       - caddy-ingress
     ports:
-      - 53:53/udp
-      - 53:53/tcp
+      - ${HOST_IP4}:53:53/udp
+      - ${HOST_IP4}:53:53/tcp
     restart: unless-stopped
     sysctls:
       - net.ipv4.ip_local_port_range=1024 65535
