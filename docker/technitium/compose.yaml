@@ -1,0 +1,44 @@
+#-[ PROJECT NAME
+name: dns-server
+# https://technitium.com/dns/
+# https://github.com/TechnitiumSoftware/DnsServer
+
+services:
+  # Technitium DNS Server - The Best DNS Server
+  dns-server:
+    image: docker.io/technitium/dns-server:${DNS_SERVER_IMAGE_TAG}
+    container_name: dns-server
+    environment:
+      - DNS_SERVER_DOMAIN=${DNS_SERVER_DOMAIN}
+      - DNS_SERVER_LOG_FOLDER_PATH=${DNS_SERVER_LOG_FOLDER_PATH}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:5380/api/dnsClient/healthCheck | grep '\"status\":\"ok\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      # Default Port: 5380
+      - caddy-ingress
+    ports:
+      - 53:53/udp
+      - 53:53/tcp
+    restart: unless-stopped
+    sysctls:
+      - net.ipv4.ip_local_port_range=1024 65535
+    volumes:
+      - dns-server.config:/etc/dns
+      - dns-server.logs:/var/log/technitium/dns
+    labels:
+      caddy: ${DNS_SERVER_SUBDOMAIN}.${DOMAIN_SUFFIX}
+      caddy.reverse_proxy: "{{upstreams 5380}}"
+
+networks:
+  caddy-ingress:
+    external: true
+
+volumes:
+  dns-server.config:
+    external: true
+  dns-server.logs:
+    external: true
