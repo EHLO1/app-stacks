@@ -13,10 +13,8 @@ services:
       - BASE_URL=${BASE_URL}
       - TRUSTED_ORIGINS=${TRUSTED_ORIGINS}
       - TRUST_PROXY=${TRUST_PROXY}
-      - WEBHOOK_ALLOWED_ORIGINS=${WEBHOOK_ALLOWED_ORIGINS}
       - APP_SECRET=${APP_SECRET}
-    extra_hosts:
-      - host.docker.internal:host-gateway
+      - ENABLE_REMOTE_AGENTS=${ENABLE_REMOTE_AGENTS}
     networks:
       # Default Port: 4096
       - caddy-ingress
@@ -24,7 +22,6 @@ services:
     volumes:
       - zerobyte.data:/var/lib/zerobyte
       - /etc/localtime:/etc/localtime:ro
-      - /srv/docker:/docker
     labels:
       caddy: ${ZEROBYTE_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 4096}}"
@@ -35,4 +32,4 @@ networks:
 
 volumes:
   zerobyte.data:
-    name: zerobyte.data
+    external: true
