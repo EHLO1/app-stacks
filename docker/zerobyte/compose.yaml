@@ -26,6 +26,7 @@ services:
     labels:
       caddy: ${ZEROBYTE_SUBDOMAIN}.${DOMAIN_SUFFIX}
       caddy.reverse_proxy: "{{upstreams 4096}}"
+      caddy.reverse_proxy.stream_close_delay: "5m"
 
 networks:
   caddy-ingress:
