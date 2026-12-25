@@ -19,6 +19,7 @@ services:
     networks:
       # Default Port: 4096
       - caddy-ingress
+      - cloudflare
     restart: unless-stopped
     volumes:
       - zerobyte.data:/var/lib/zerobyte
@@ -30,6 +31,8 @@ services:
 
 networks:
   caddy-ingress:
+    external: true
+  cloudflare:
     external: true
 
 volumes:
